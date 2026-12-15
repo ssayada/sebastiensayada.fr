@@ -424,6 +424,11 @@ for(let gx=-150;gx<=PX+300;gx+=16)for(let gz=270;gz>=-520;gz-=16){
  if(!near&&chance(.2))continue;
  building(x,z,w,d,near?rnd(22,75):rnd(35,dm>50?160:115),near,STR[nr[3]].c);
 }
+/* ceinture d'immeubles jusqu'au panorama */
+if(KS.length){const C=[PX/2+60,-120],sp=mobile?30:22;let sd=7;const r1=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let gx=C[0]-770;gx<=C[0]+770;gx+=sp)for(let gz=C[1]-770;gz<=C[1]+770;gz+=sp){const x=gx+(r1()-.5)*6,z=gz+(r1()-.5)*6,dc=Math.hypot(x-C[0],z-C[1]),q=r1();
+  if(dc>772||q<(dc>690?.02:.12)||nearest(x,z)[0]<102||K.some(k=>Math.hypot(k.p[0]-x,k.p[2]-z)<35))continue;
+  const w=12+r1()*8,d=12+r1()*8,st=KS[Math.floor(r1()*KS.length)],H=4*Math.max(6,Math.round((30+r1()*70+Math.pow(dc/765,3)*80)/4));kSides(st,x,z,w,d,0,H,0);box('dark',x,H+.05,z,w,.1,d)}}
 
 /* passerelles au-dessus des rues */
 function bridge(s,u,h,c){const p=at(s,u,0,h),hor=Math.abs(s.d[0])>.5;box('dark',p[0],h,p[2],hor?6:36,2,hor?36:6);box('n:'+c,p[0],h-1.1,p[2],hor?.4:36,.2,hor?36:.4);box('metal',p[0],h+1.6,p[2],hor?6:36,1.2,hor?36:6);box('f1',p[0],h+.9,p[2],hor?6.1:36,1,hor?36:6.1,true)}
