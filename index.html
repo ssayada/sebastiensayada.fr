@@ -105,6 +105,7 @@ html.booting,html.booting body{overflow:hidden}
 #blog li:last-child::after{content:"_";animation:blink .8s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .bt-tip{margin:12px 0 0;font-size:15px;color:#e8e6f0;opacity:0;transition:opacity .25s}.bt-tip.on{opacity:.9}
+.bt-go{display:block;width:100%;margin:14px 0 0;min-height:52px;font:800 20px Rajdhani,sans-serif;letter-spacing:.08em;color:#0b0b0f;background:#fcee0a;border:0;cursor:pointer;clip-path:polygon(0 0,96% 0,100% 30%,100% 100%,4% 100%,0 70%);box-shadow:0 0 24px #fcee0a88;animation:gop 1.6s ease-in-out infinite}.bt-go[hidden]{display:none}.bt-go:hover{background:#fff35a}.bt-go:focus-visible{outline:2px solid #02d7f2;outline-offset:3px}@keyframes gop{50%{box-shadow:0 0 6px #fcee0a44}}#boot.ready #blog{min-height:0}#boot.ready .bt-tip{display:none}
 #boot.out{opacity:0;pointer-events:none}
 #boot.out .bt-in{animation:btout .6s steps(6) forwards}
 @keyframes btout{0%{clip-path:inset(0)}30%{clip-path:inset(20% 0 40% 0);transform:translateX(6px)}60%{clip-path:inset(60% 0 10% 0);transform:translateX(-6px)}100%{clip-path:inset(50% 0 50% 0)}}
@@ -122,6 +123,7 @@ html.booting,html.booting body{overflow:hidden}
 <div class="bt-bar" aria-hidden="true"><i id="bbar"></i></div>
 <p class="bt-p mono"><span id="bpct">00</span>%<span id="bmsg"></span></p>
 <ol id="blog" class="mono" aria-hidden="true"></ol>
+<button id="bgo" class="bt-go" hidden>ENTRER DANS LA VILLE <span aria-hidden="true">▶</span></button>
 <p id="btip" class="bt-tip"></p>
 </div>
 </div>
@@ -130,7 +132,7 @@ var __ic=0;(function(){
 const EN=/lang=en/.test(location.hash)||(()=>{try{return localStorage.getItem('lang')=='en'}catch(e){return false}})();
 const Lb=(f,e)=>EN?e:f,$b=s=>document.getElementById(s),B=$b('boot');
 document.documentElement.classList.add('booting');
-B.querySelector('.bt-k').textContent=Lb('NIGHT CITY // ACCÈS DISTRICT 42','NIGHT CITY // DISTRICT 42 ACCESS');
+$b('bgo').firstChild.textContent=Lb('ENTRER DANS LA VILLE ','ENTER THE CITY ');B.querySelector('.bt-k').textContent=Lb('NIGHT CITY // ACCÈS DISTRICT 42','NIGHT CITY // DISTRICT 42 ACCESS');
 const TIPS=EN?['Scroll to dive into the city','Use ◀ ▶ to jump from one project to the next','Every street tells a part of my story','Each project can be downloaded as a .zip']:['Fais défiler pour plonger dans la ville','Utilise ◀ ▶ pour passer d’un projet à l’autre','Chaque rue raconte une partie de mon parcours','Chaque projet se télécharge en .zip'];
 let ti=0;const tip=$b('btip');const nt=()=>{tip.classList.remove('on');setTimeout(()=>{tip.textContent='› '+TIPS[ti++%TIPS.length];tip.classList.add('on')},250)};nt();const tiv=setInterval(nt,2600);
 /* skyline qui s'allume avec le chargement */
@@ -152,7 +154,7 @@ function draw(now){if(!B.isConnected)return;shown+=(target-shown)*(done?.3:.08);
 requestAnimationFrame(draw);
 const LOG=$b('blog');let last='';const log=m=>{if(m==last)return;last=m;const li=document.createElement('li');li.textContent='> '+m;LOG.appendChild(li);while(LOG.children.length>4)LOG.removeChild(LOG.firstChild);$b('bmsg').textContent=' · '+m};
 window.__boot={set(p,m){target=Math.max(target,Math.min(1,p));if(m)log(m)},end(){if(done)return;done=true;target=1;log(Lb('Bienvenue dans ma ville.','Welcome to my city.'));
- setTimeout(()=>{B.classList.add('out');document.documentElement.classList.remove('booting');clearInterval(tiv);setTimeout(()=>B.remove(),900)},Math.max(450,1600-(performance.now()-t0)))}};
+ setTimeout(()=>{const go=$b('bgo');go.hidden=false;B.classList.add('ready');go.focus({preventScroll:true});go.addEventListener('click',()=>{B.classList.add('out');document.documentElement.classList.remove('booting');clearInterval(tiv);setTimeout(()=>B.remove(),900)},{once:true})},Math.max(450,1600-(performance.now()-t0)))}};
 window.__boot.set(.02,Lb('Connexion au réseau de Night City…','Connecting to the Night City network…'));
 setTimeout(()=>window.__boot.end(),25000);
 })();
