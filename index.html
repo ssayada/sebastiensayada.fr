@@ -214,12 +214,10 @@ const PX=60+P.length*28;
 const STR=[
 {id:"Profil Street",c:"#02d7f2",a:[0,250],b:[0,-140]},
 {id:"42 Project Street",c:"#fcee0a",a:[0,-140],b:[PX+20,-140]},
-{id:"Contact Street",c:"#ff2a6d",a:[PX,-140],b:[PX,-300]},
-{id:"Contact Street",c:"#ff2a6d",a:[PX-20,-280],b:[PX+240,-280]},
-{id:"Contact Street",c:"#ff2a6d",a:[PX+220,-260],b:[PX+220,-420]}];
+{id:"Contact Street",c:"#ff2a6d",a:[PX,-140],b:[PX,-262]}];
 STR.forEach(s=>{const dx=s.b[0]-s.a[0],dz=s.b[1]-s.a[1],L=Math.hypot(dx,dz);s.L=L;s.d=[dx/L,dz/L];s.n=[-dz/L,dx/L]});
 const at=(s,u,v,h)=>[s.a[0]+s.d[0]*u+s.n[0]*v,h,s.a[1]+s.d[1]*u+s.n[1]*v];
-const TW=[PX+220,-452];/* tour 42 */
+const TW=[PX,-294];/* tour 42 */
 const sc=i=>`style="--sc:${STR[i].c}"`;
 
 /* ---------- trajet : un point de caméra + un point visé par étape ---------- */
@@ -232,14 +230,10 @@ K.push({p:[0,5,-128],l:[50,5,-141],st:0});
 const S1=STR[1];
 P.forEach((p,i)=>{const u=40+i*28,s=i%2?-1:1,bp=at(S1,u+18,s*10.5,9);K.push({p:at(S1,u,-s*3,4.2),l:innerWidth<700?bp:at(S1,u+22,s*4,7.2),st:1,proj:i,bp,side:s,h:`<div class="pn${s<0?' r':''}" ${sc(1)}><div class="pnav"><button class="pa" data-pj="${i-1}" ${i==0?"disabled":""} aria-label="${L("Projet précédent","Previous project")}">◀</button><span class="kick mono">42 PROJECT STREET · ${i+1}/${P.length}</span><button class="pa" data-pj="${i+1}" ${i==P.length-1?"disabled":""} aria-label="${L("Projet suivant","Next project")}">▶</button></div><h2>${esc(p.n)}</h2><p>${esc(EN&&p.e?p.e:p.d)}</p><div class="tech">${p.t.map(x=>`<span class="mono">${esc(tg(x))}</span>`).join('')}</div>${p.s!=null?`<p class="mono" style="color:var(--y)">${L("NOTE","GRADE")} ${p.s}/100</p>`:`<p class="mono" style="color:var(--m)">${L("EN COURS","IN PROGRESS")}</p>`}${p.r?`<div class="btns"><a class="btn" href="${p.r.includes("/")?"https://github.com":GH}/${p.r}/archive/HEAD.zip">${L("Télécharger .zip","Download .zip")}</a></div>`:p.mods?`<div class="btns" style="gap:6px">${[...Array(11).keys()].map(m=>`<a class="btn o" style="min-height:40px;padding:0 12px" href="${GH}/Python-${m<2?"Module":"module"}-${m}/archive/HEAD.zip">${String(m).padStart(2,"0")} ↓</a>`).join("")}</div><p class="note" style="margin-top:8px">${L("Un module par bouton, en .zip.","One module per button, as .zip.")}</p>`:''}${p.todo?'<p class="note" style="margin-top:12px">Description à compléter.</p>':''}</div>`})});
 K.push({p:[PX-2,6,-126],l:[PX,12,-200],st:1});
-K.push({p:[PX-2,4.6,-175],l:[PX,8,-262],st:2});
-K.push({p:[PX,6,-262],l:[PX+60,8,-282],st:2});
-const S3=STR[3],S4=STR[4];
+K.push({p:[PX-2,4.6,-160],l:[PX,30,-294],st:2});
+const S3=STR[2],S4=STR[2];
 const BR=[];
-K.push({p:at(S3,90,-2,5),l:at(S3,210,0,6),st:3});
-K.push({p:at(S3,212,-2,5),l:[PX+220,8,-340],st:3});
-K.push({p:[PX+220,4.5,-300],l:[PX+220,20,-452],st:4});
-K.push({p:[PX+220,4.2,-350],l:[PX+220,57,-452],st:4,h:`<div class="pn" ${sc(4)}><span class="kick mono">CONTACT STREET · ${L("PIED DE LA TOUR 42","FOOT OF TOWER 42")}</span><h2>Contact</h2><p>${L('Je cherche un <b style="color:var(--y)">CDI de développeur</b>, et je suis mobile partout en France, <b style="color:var(--c)">en présentiel ou en télétravail</b>. Une offre, une question ? Envoie un message.','I\'m looking for a <b style="color:var(--y)">permanent developer job</b> and can relocate anywhere in France, <b style="color:var(--c)">on site or remote</b>. A job offer or a question? Send me a message.')}</p><form id="f"><input placeholder="${L("Ton nom","Your name")}" required aria-label="${L("Nom","Name")}"><input type="email" placeholder="${L("Ton e-mail","Your email")}" required aria-label="E-mail"><textarea rows="2" placeholder="${L("Ton message","Your message")}" required aria-label="Message"></textarea><button class="btn" type="submit">${L("Envoyer","Send")}</button><span id="ok" role="status" class="note"></span></form><div class="btns"><a class="btn o" href="https://www.linkedin.com/in/s%C3%A9bastien-sayada-03005b207" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn c" href="assets/CV_Sebastien_Sayada.pdf" target="_blank" rel="noopener">CV (PDF)</a></div><p class="mono note" style="margin-top:10px">contact@sebastiensayada.fr</p></div>`});
+K.push({p:[PX,4.2,-192],l:[PX,57,-294],st:2,h:`<div class="pn" ${sc(2)}><span class="kick mono">CONTACT STREET · ${L("PIED DE LA TOUR 42","FOOT OF TOWER 42")}</span><h2>Contact</h2><p>${L('Je cherche un <b style="color:var(--y)">CDI de développeur</b>, et je suis mobile partout en France, <b style="color:var(--c)">en présentiel ou en télétravail</b>. Une offre, une question ? Envoie un message.','I\'m looking for a <b style="color:var(--y)">permanent developer job</b> and can relocate anywhere in France, <b style="color:var(--c)">on site or remote</b>. A job offer or a question? Send me a message.')}</p><form id="f"><input placeholder="${L("Ton nom","Your name")}" required aria-label="${L("Nom","Name")}"><input type="email" placeholder="${L("Ton e-mail","Your email")}" required aria-label="E-mail"><textarea rows="2" placeholder="${L("Ton message","Your message")}" required aria-label="Message"></textarea><button class="btn" type="submit">${L("Envoyer","Send")}</button><span id="ok" role="status" class="note"></span></form><div class="btns"><a class="btn o" href="https://www.linkedin.com/in/s%C3%A9bastien-sayada-03005b207" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn c" href="assets/CV_Sebastien_Sayada.pdf" target="_blank" rel="noopener">CV (PDF)</a></div><p class="mono note" style="margin-top:10px">contact@sebastiensayada.fr</p></div>`});
 K.forEach(k=>{if(k.st!=null)k.sec=STR[k.st].id});
 
 const $=s=>document.querySelector(s),N=K.length;
@@ -620,7 +614,7 @@ const cBody=im(carG,std({color:0xffffff,metalness:.85,roughness:.28,envMap:ENV,e
  cGlow=im(glowG,new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55,blending:T.AdditiveBlending,depthWrite:false}),NT);
 const PAINT=['#14161c','#c8ccd6','#1b2a4a','#6a0f1f','#f2d200','#0a5a64','#2a1a3a','#e8e8ea','#101010','#8a2be2'];
 const cars=[];
-for(let i=0;i<NT;i++){const fly=i>=NC,s=STR[Math.floor(rnd(0,4))],dir=chance(.5)?1:-1;
+for(let i=0;i<NT;i++){const fly=i>=NC,s=STR[Math.floor(rnd(0,STR.length))],dir=chance(.5)?1:-1;
  const car=fly?{fly,ax:chance(.5),u:rnd(-100,PX+250),v:rnd(-480,300),h:rnd(24,85),dir,sp:rnd(.35,.8)}:{fly,s,dir,u:rnd(0,s.L),lane:dir*rnd(3,6.5),sp:rnd(.25,.45)};
  cBody.setColorAt(i,new T.Color(pick(PAINT)));cGlow.setColorAt(i,new T.Color(pick(['#02d7f2','#ff2a6d','#b026ff','#fcee0a'])));cars.push(car)}
 cGlow.visible=false;
@@ -663,7 +657,7 @@ const pTorso=im(torsoG,std({color:0xffffff,roughness:.55,metalness:.3,envMap:ENV
 if(SPR){for(let k=0;k<6;k++)if(IMG['ped'+k]){const H=k==0?2.15:1.78;PS.push(spI(spG(H*asp('ped'+k),H),'ped'+k,NP))}[pTorso,pHead,pLeg,pUmb,pRim,pStr].forEach(m=>m.visible=false)}
 const COATS=['#1a1a22','#2b2230','#3a3a44','#4a2a2a','#1d2a3a','#5a4a3a','#262626','#3d1f4a'];
 const peds=[];
-for(let i=0;i<NP;i++){const si=Math.floor(rnd(0,4)),s=STR[si],side=chance(.5)?1:-1,idle=chance(.18),dir=chance(.5)?1:-1;let u=rnd(0,s.L),v=side*rnd(11,13.6);
+for(let i=0;i<NP;i++){const si=Math.floor(rnd(0,STR.length)),s=STR[si],side=chance(.5)?1:-1,idle=chance(.18),dir=chance(.5)?1:-1;let u=rnd(0,s.L),v=side*rnd(11,13.6);
  const p0=at(s,u,v,0);if(inOther(p0[0],p0[2],si,14)){u=rnd(20,s.L-20)}
  peds.push({s,u,v,dir,sp:idle?0:rnd(.03,.055),ph:rnd(0,6),idle,side,umb:chance(.4),str:chance(.55)});
  pTorso.setColorAt(i,new T.Color(pick(COATS)));const nc=new T.Color(pick(NEON));pRim.setColorAt(i,nc);pStr.setColorAt(i,nc)}
