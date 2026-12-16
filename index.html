@@ -27,6 +27,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:cent
 nav b{margin-right:auto;color:var(--y);font-size:20px;letter-spacing:.02em}
 nav .row{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
 #nv{display:flex;flex:none}
+#aud{display:flex;align-items:center;gap:6px;margin-left:8px;position:relative}
+#snd{margin-left:0;min-width:64px;display:inline-flex;align-items:center;gap:6px}#snd .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}#snd .eq i{width:3px;height:4px;background:currentColor}
+#snd[aria-pressed="true"]{color:var(--y);border-color:var(--y)}#snd[aria-pressed="true"] .eq i{animation:eq .9s ease-in-out infinite}#snd .eq i:nth-child(2){animation-delay:-.3s}#snd .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{50%{height:14px}}
+#vol{display:flex;align-items:center;gap:6px}#vol[hidden]{display:none}
+#vr{width:90px;accent-color:#fcee0a;cursor:pointer}#vol .cr{font-size:11px;color:#a9a4bd;white-space:nowrap}
+@media(max-width:700px){#vol{flex-wrap:wrap}#vol .cr{width:100%}#aud{margin-left:4px;position:static}#snd{min-width:0;padding:0 10px}#snd .lb{display:none}#vol{position:absolute;top:100%;right:10px;background:#0b0b0ff2;border:1px solid #333;border-top:2px solid var(--y);padding:10px 12px}#vr{width:150px}}
+@media(prefers-reduced-motion:reduce){#snd .eq i{animation:none!important;height:10px}}
+
 .pnav{display:flex;align-items:center;gap:10px;margin-bottom:6px}.pnav .kick{flex:1;text-align:center;margin:0}.pa{flex:none;width:44px;height:44px;display:grid;place-items:center;background:#0b0b0fcc;border:1px solid var(--sc,var(--y));color:var(--sc,var(--y));font-size:17px;cursor:pointer;clip-path:polygon(0 0,82% 0,100% 18%,100% 100%,18% 100%,0 82%)}.pa:hover:not(:disabled){background:var(--sc,var(--y));color:#0b0b0f}.pa:disabled{opacity:.25;cursor:default}.pa:focus-visible{outline:2px solid var(--c)}
 #mb{display:none;flex:none;font:700 16px Rajdhani,sans-serif;background:#0b0b0fcc;color:var(--y);border:1px solid var(--y);min-height:40px;padding:0 12px;cursor:pointer;gap:8px;align-items:center}#mb .ic{font-size:18px;line-height:1}
 nav button{flex:none;font:700 16px Rajdhani,sans-serif;background:transparent;color:var(--ink);border:0;min-height:44px;padding:0 12px;cursor:pointer;border-bottom:2px solid transparent}
@@ -149,7 +158,7 @@ setTimeout(()=>window.__boot.end(),25000);
 })();
 </script>
 
-<nav aria-label="Rues"><b>SEBASTIEN_SAYADA</b><div class="row"><button id="mb" aria-expanded="false" aria-controls="nv"><span class="ic" aria-hidden="true">☰</span><span class="t">Menu</span><span aria-hidden="true">▾</span></button><span id="nv"></span><button class="alt" id="lng" aria-label="Langue / Language">EN</button><button class="alt" id="flat" aria-pressed="false">Version simple</button></div></nav>
+<nav aria-label="Rues"><b>SEBASTIEN_SAYADA</b><div class="row"><button id="mb" aria-expanded="false" aria-controls="nv"><span class="ic" aria-hidden="true">☰</span><span class="t">Menu</span><span aria-hidden="true">▾</span></button><span id="nv"></span><div id="aud"><button class="alt" id="snd" aria-pressed="false" aria-label="Musique"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lb">OFF</span></button><div id="vol" hidden><input type="range" id="vr" min="0" max="100" value="45" aria-label="Volume"><span class="cr mono" id="mcr">♪ Viacheslav Starostin</span></div></div><button class="alt" id="lng" aria-label="Langue / Language">EN</button><button class="alt" id="flat" aria-pressed="false">Version simple</button></div></nav>
 <main id="pns"></main>
 <div class="hud mono" id="hud"></div>
 <div id="track"></div>
@@ -246,7 +255,18 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();const [n,m,t]=[...e.tar
 const setFlat=v=>{document.body.classList.toggle('flat',v);$('#flat').setAttribute('aria-pressed',v);$('#flat').textContent=v?L('Version 3D','3D version'):L('Version simple','Simple version');scrollTo(0,0)};
 $('#flat').addEventListener('click',()=>setFlat(!document.body.classList.contains('flat')));
 $('#flat').textContent=L('Version simple','Simple version');$('#ld').textContent=L('Construction de la ville…','Building the city…');$('nav').setAttribute('aria-label',L('Rues','Streets'));
-$('#lng').textContent=EN?'FR':'EN';$('#lng').addEventListener('click',()=>{const nl=EN?'fr':'en';try{localStorage.setItem('lang',nl)}catch(e){}location.hash='lang='+nl;location.reload()});
+$('#lng').textContent=EN?'FR':'EN';
+{let au=null,on=false;const sb=$('#snd'),vb=$('#vol'),vr=$('#vr');sb.setAttribute('aria-label',L('Musique','Music'));$('#mcr').title=L('Musique : « Cyberpunk » de Viacheslav Starostin (Pixabay)','Music: “Cyberpunk” by Viacheslav Starostin (Pixabay)');try{const v=localStorage.getItem('vol');if(v!=null)vr.value=v}catch(e){}
+ const sm=()=>innerWidth<=700;let ht=0;const hide=()=>{if(sm())vb.hidden=true},arm=()=>{clearTimeout(ht);if(sm())ht=setTimeout(hide,4000)};
+ const ui=()=>{sb.setAttribute('aria-pressed',on);sb.querySelector('.lb').textContent=on?'ON':'OFF';vb.hidden=!on;if(on)arm()};
+ const fade=(to,ms,cb)=>{const from=au.volume,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);au.volume=Math.min(1,Math.max(0,from+(to-from)*k));if(k<1)requestAnimationFrame(st);else cb&&cb()};requestAnimationFrame(st)};
+ const tv=()=>Math.pow(vr.value/100,1.6);
+ sb.addEventListener('click',e=>{e.stopPropagation();if(!au){au=new Audio('assets/musique.mp3');au.loop=true;au.preload='auto';au.volume=0}
+  if(on&&sm()&&vb.hidden){vb.hidden=false;arm();return}
+  on=!on;ui();if(on){au.play().then(()=>fade(tv(),900)).catch(()=>{on=false;ui()})}else fade(0,400,()=>au.pause())});
+ vr.addEventListener('input',()=>{arm();if(au)au.volume=tv();try{localStorage.setItem('vol',vr.value)}catch(e){}});
+ vb.addEventListener('click',e=>e.stopPropagation());document.addEventListener('click',hide);
+ document.addEventListener('visibilitychange',()=>{if(!au||!on)return;document.hidden?au.pause():au.play().catch(()=>{})})}$('#lng').addEventListener('click',()=>{const nl=EN?'fr':'en';try{localStorage.setItem('lang',nl)}catch(e){}location.hash='lang='+nl;location.reload()});
 
 const navb=[...document.querySelectorAll('#nv button')],hud=$('#hud'),ld=$('#ld');
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
