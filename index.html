@@ -48,6 +48,7 @@ nav .alt{border:1px solid #555;margin-left:8px}
 .hud .bar i{display:block;height:100%;width:0;background:var(--y)}
 .pn{position:fixed;z-index:4;left:clamp(16px,5vw,72px);top:calc(50% + 30px);transform:translateY(-50%);max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:thin;width:min(460px,calc(100vw - 32px));background:rgba(11,11,15,.84);backdrop-filter:blur(6px);padding:26px;border-left:4px solid var(--sc,var(--y));clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));opacity:0;pointer-events:none;transition:opacity .15s}
 .pn.on{pointer-events:auto}
+.pn.hb{left:50%;top:auto;bottom:22px;transform:translateX(-50%);width:min(440px,calc(100vw - 32px));padding:14px 20px;text-align:center}.pn.hb h2{font-size:clamp(24px,3vw,32px);margin:2px 0 4px}.pn.hb p{margin:0;font-size:15px}
 .pn.hero{background:transparent;backdrop-filter:none;border:0;width:min(720px,calc(100vw - 32px))}
 .pn h1{font-size:clamp(48px,8vw,104px);line-height:.92;margin:0 0 14px;text-transform:uppercase;color:var(--y);text-shadow:0 0 30px #fcee0a66}
 .pn h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:4px 0 10px;text-transform:uppercase;color:var(--y)}
@@ -214,10 +215,11 @@ const PX=60+P.length*28;
 const STR=[
 {id:"Profil Street",c:"#02d7f2",a:[0,250],b:[0,-140]},
 {id:"42 Project Street",c:"#fcee0a",a:[0,-140],b:[PX+20,-140]},
-{id:"Contact Street",c:"#ff2a6d",a:[PX,-140],b:[PX,-262]}];
+{id:"Hobbies Street",c:"#4cc3ff",a:[PX,-140],b:[PX,-360]},
+{id:"Contact Street",c:"#ff2a6d",a:[PX,-360],b:[PX,-482]}];
 STR.forEach(s=>{const dx=s.b[0]-s.a[0],dz=s.b[1]-s.a[1],L=Math.hypot(dx,dz);s.L=L;s.d=[dx/L,dz/L];s.n=[-dz/L,dx/L]});
 const at=(s,u,v,h)=>[s.a[0]+s.d[0]*u+s.n[0]*v,h,s.a[1]+s.d[1]*u+s.n[1]*v];
-const TW=[PX,-294];/* tour 42 */
+const TW=[PX,-514];/* tour 42 */
 const sc=i=>`style="--sc:${STR[i].c}"`;
 
 /* ---------- trajet : un point de caméra + un point visé par étape ---------- */
@@ -230,10 +232,12 @@ K.push({p:[0,5,-128],l:[50,5,-141],st:0});
 const S1=STR[1];
 P.forEach((p,i)=>{const u=40+i*28,s=i%2?-1:1,bp=at(S1,u+18,s*10.5,9);K.push({p:at(S1,u,-s*3,4.2),l:innerWidth<700?bp:at(S1,u+22,s*4,7.2),st:1,proj:i,bp,side:s,h:`<div class="pn${s<0?' r':''}" ${sc(1)}><div class="pnav"><button class="pa" data-pj="${i-1}" ${i==0?"disabled":""} aria-label="${L("Projet précédent","Previous project")}">◀</button><span class="kick mono">42 PROJECT STREET · ${i+1}/${P.length}</span><button class="pa" data-pj="${i+1}" ${i==P.length-1?"disabled":""} aria-label="${L("Projet suivant","Next project")}">▶</button></div><h2>${esc(p.n)}</h2><p>${esc(EN&&p.e?p.e:p.d)}</p><div class="tech">${p.t.map(x=>`<span class="mono">${esc(tg(x))}</span>`).join('')}</div>${p.s!=null?`<p class="mono" style="color:var(--y)">${L("NOTE","GRADE")} ${p.s}/100</p>`:`<p class="mono" style="color:var(--m)">${L("EN COURS","IN PROGRESS")}</p>`}${p.r?`<div class="btns"><a class="btn" href="${p.r.includes("/")?"https://github.com":GH}/${p.r}/archive/HEAD.zip">${L("Télécharger .zip","Download .zip")}</a></div>`:p.mods?`<div class="btns" style="gap:6px">${[...Array(11).keys()].map(m=>`<a class="btn o" style="min-height:40px;padding:0 12px" href="${GH}/Python-${m<2?"Module":"module"}-${m}/archive/HEAD.zip">${String(m).padStart(2,"0")} ↓</a>`).join("")}</div><p class="note" style="margin-top:8px">${L("Un module par bouton, en .zip.","One module per button, as .zip.")}</p>`:''}${p.todo?'<p class="note" style="margin-top:12px">Description à compléter.</p>':''}</div>`})});
 K.push({p:[PX-2,6,-126],l:[PX,12,-200],st:1});
-K.push({p:[PX-2,4.6,-160],l:[PX,30,-294],st:2});
-const S3=STR[2],S4=STR[2];
+{const HS=STR[2],HG=[[40,2,L('Piano','Piano'),L('Quelques notes au piano, pour souffler entre deux projets.','A few notes on the piano to unwind between projects.')],[88,5,L('Danse rock','Rock dance'),L('Rock et danses de couple, en soirée comme en festival.','Rock and partner dancing, at parties and festivals.')],[148,2,L('Rando & canyoning','Hiking & canyoning'),L('Montagne, sentiers et gorges des Pyrénées.','Mountains, trails and gorges in the Pyrenees.')],[192,2,L('Ski & snowboard','Ski & snowboard'),L('L’hiver, direction les pistes.','In winter, off to the slopes.')]];
+ HG.forEach(([U,n,t,d],i)=>K.push({p:at(HS,U-(innerWidth<700?(n>2?30:28):(n>2?14:11)),0,4.2),l:at(HS,U+(n>2?14:6),0,innerWidth<700?6.2:7.4),st:2,h:`<div class="pn hb" ${sc(2)}><span class="kick mono">HOBBIES STREET · ${i+1}/${HG.length}</span><h2>${t}</h2><p>${d}</p></div>`}))}
+K.push({p:[PX-2,4.6,-380],l:[PX,30,-514],st:3});
+const S3=STR[3],S4=STR[3];
 const BR=[];
-K.push({p:[PX,4.2,-192],l:[PX,57,-294],st:2,h:`<div class="pn" ${sc(2)}><span class="kick mono">CONTACT STREET · ${L("PIED DE LA TOUR 42","FOOT OF TOWER 42")}</span><h2>Contact</h2><p>${L('Je cherche un <b style="color:var(--y)">CDI de développeur</b>, et je suis mobile partout en France, <b style="color:var(--c)">en présentiel ou en télétravail</b>. Une offre, une question ? Envoie un message.','I\'m looking for a <b style="color:var(--y)">permanent developer job</b> and can relocate anywhere in France, <b style="color:var(--c)">on site or remote</b>. A job offer or a question? Send me a message.')}</p><form id="f"><input placeholder="${L("Ton nom","Your name")}" required aria-label="${L("Nom","Name")}"><input type="email" placeholder="${L("Ton e-mail","Your email")}" required aria-label="E-mail"><textarea rows="2" placeholder="${L("Ton message","Your message")}" required aria-label="Message"></textarea><button class="btn" type="submit">${L("Envoyer","Send")}</button><span id="ok" role="status" class="note"></span></form><div class="btns"><a class="btn o" href="https://www.linkedin.com/in/s%C3%A9bastien-sayada-03005b207" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn c" href="assets/CV_Sebastien_Sayada.pdf" target="_blank" rel="noopener">CV (PDF)</a></div><p class="mono note" style="margin-top:10px">contact@sebastiensayada.fr</p></div>`});
+K.push({p:[PX,4.2,-412],l:[PX,57,-514],st:3,h:`<div class="pn" ${sc(3)}><span class="kick mono">CONTACT STREET · ${L("PIED DE LA TOUR 42","FOOT OF TOWER 42")}</span><h2>Contact</h2><p>${L('Je cherche un <b style="color:var(--y)">CDI de développeur</b>, et je suis mobile partout en France, <b style="color:var(--c)">en présentiel ou en télétravail</b>. Une offre, une question ? Envoie un message.','I\'m looking for a <b style="color:var(--y)">permanent developer job</b> and can relocate anywhere in France, <b style="color:var(--c)">on site or remote</b>. A job offer or a question? Send me a message.')}</p><form id="f"><input placeholder="${L("Ton nom","Your name")}" required aria-label="${L("Nom","Name")}"><input type="email" placeholder="${L("Ton e-mail","Your email")}" required aria-label="E-mail"><textarea rows="2" placeholder="${L("Ton message","Your message")}" required aria-label="Message"></textarea><button class="btn" type="submit">${L("Envoyer","Send")}</button><span id="ok" role="status" class="note"></span></form><div class="btns"><a class="btn o" href="https://www.linkedin.com/in/s%C3%A9bastien-sayada-03005b207" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn c" href="assets/CV_Sebastien_Sayada.pdf" target="_blank" rel="noopener">CV (PDF)</a></div><p class="mono note" style="margin-top:10px">contact@sebastiensayada.fr</p></div>`});
 K.forEach(k=>{if(k.st!=null)k.sec=STR[k.st].id});
 
 const $=s=>document.querySelector(s),N=K.length;
@@ -539,6 +543,43 @@ BR.forEach((b,i)=>{TEX['br'+i]=sign(ST[i][1],S3.c,1024,256,110,ST[i][0]);quad('t
 
 /* bannière : rue en travaux */
 
+/* Hobbies Street : hologrammes photo / vidéo */
+{const HS=STR[2],HC='#4cc3ff',nn=HS.n,dd=HS.d,HOL=[];
+ const vs=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+ const fs=`uniform sampler2D map;uniform float time,seed;varying vec2 vUv;
+ float h(float n){return fract(sin(n)*43758.5453);}
+ void main(){vec2 uv=vUv;float gl=step(.985,h(floor(time*9.+seed)));uv.x+=gl*(h(floor(uv.y*24.)+time)-.5)*.04;
+  vec4 c=texture2D(map,uv);float l=dot(c.rgb,vec3(.3,.59,.11));vec3 tint=vec3(.30,.78,1.);
+  vec3 col=mix(c.rgb,tint*(l*1.5+.08),.45);
+  float sc=.78+.22*sin(vUv.y*520.+time*5.);float band=exp(-pow((fract(vUv.y*.9-time*.18+seed)-.5)*14.,2.))*.28;
+  float fl=.92+.08*sin(time*31.+seed*7.)-gl*.25;
+  float e=smoothstep(0.,.035,vUv.x)*smoothstep(1.,.965,vUv.x)*smoothstep(0.,.03,vUv.y)*smoothstep(1.,.97,vUv.y);
+  vec3 o=(col*sc+tint*band)*fl;o=o/(1.+o*.9)*1.25;gl_FragColor=vec4(o,.86*e);}`;
+ const ld=new T.TextureLoader(),AR={piano1:.557,piano2:.5625,danse1:.547,danse2:.557,rando1:.557,rando2:.557,ski1:.557,ski2:.909,danse_p1:1.099,danse_p2:.9385,danse_p3:1.501};
+ const G=[[L('Piano','Piano'),L('Quelques notes au piano, pour souffler entre deux projets.','A few notes on the piano to unwind between projects.'),40,[['piano1',1],['piano2',1]]],
+  [L('Danse rock','Rock dance'),L('Rock et danses de couple, en soirée comme en festival.','Rock and partner dancing, at parties and festivals.'),88,[['danse1',1],['danse2',1],['danse_p1',0],['danse_p2',0],['danse_p3',0]]],
+  [L('Rando & canyoning','Hiking & canyoning'),L('Montagne, sentiers et gorges des Pyrénées.','Mountains, trails and gorges in the Pyrenees.'),148,[['rando1',1],['rando2',1]]],
+  [L('Ski & snowboard','Ski & snowboard'),L('L’hiver, direction les pistes.','In winter, off to the slopes.'),192,[['ski1',1],['ski2',1]]]];
+ const beamM=new T.MeshBasicMaterial({color:0x4cc3ff,transparent:true,opacity:.10,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
+ G.forEach(([title,txt,U,items],gi)=>{TEX['hb'+gi]=sign(title.toUpperCase(),HC,1024,192,96);
+  items.forEach(([f,isV],i)=>{const side=i%2?-1:1,u=U+Math.floor(i/2)*16,base=at(HS,u,side*(innerWidth<700?5.4:8.4),0);
+   const nr=new T.Vector3(-side*nn[0]-dd[0]*.55,0,-side*nn[1]-dd[1]*.55).normalize();
+   const m=new T.ShaderMaterial({uniforms:{map:{value:null},time:{value:0},seed:{value:gi*3.1+i*1.7}},vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,side:T.DoubleSide});
+   const mesh=new T.Mesh(new T.PlaneGeometry(1,1),m);mesh.visible=false;S.add(mesh);
+   const it={f,isV,mesh,m,base,nr,vid:null,on:false};HOL.push(it);
+   {const a=AR[f]||.56,H=isV?(a<.75?8.6:6.6):6.2,W=H*a;mesh.scale.set(W,H,1);
+    const c=new T.Vector3(base[0],2.4+H/2,base[2]);mesh.position.copy(c);mesh.lookAt(c.clone().add(nr));
+    quad('t:hb'+gi,[c.x+nr.x*.05,2.4+H+.75,c.z+nr.z*.05],[nr.x,0,nr.z],Math.min(W+1,6.4),1.2);
+    const bm=new T.Mesh(new T.CylinderGeometry(Math.max(W,2)*.5,.45,2.4,20,1,true),beamM);bm.position.set(base[0],1.2,base[2]);S.add(bm)}
+   ld.load('assets/hob/'+f+'.jpg',tx=>{if(!it.vt)m.uniforms.map.value=tx;mesh.visible=true});
+   box('metal',base[0],.18,base[2],1.4,.36,1.4);box('n:'+HC,base[0],.4,base[2],1.5,.08,1.5)})});
+ window.__holoList=HOL;
+ window.__holo=(t,cp)=>{for(const it of HOL){it.m.uniforms.time.value=t*.016;if(!it.isV)continue;const d=Math.hypot(it.base[0]-cp.x,it.base[2]-cp.z);
+  if(d<120){if(!it.vid){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src='assets/hob/'+it.f+'.mp4';it.vid=v;
+     v.addEventListener('playing',()=>{if(!it.vt){it.vt=new T.VideoTexture(v);it.m.uniforms.map.value=it.vt}},{once:true})}
+   if(it.vid.paused&&!it.req){it.req=1;it.vid.play().catch(()=>{}).finally(()=>{it.req=0})}}
+  else if(d>170&&it.vid&&!it.vid.paused)it.vid.pause()}};
+}
 /* câbles */
 const cab=[];STR.forEach((s,i)=>{if(i==3)return;for(let u=8;u<s.L;u+=rnd(10,18)){const h=rnd(14,30),sag=rnd(1.5,4),a=at(s,u,-15,h),b=at(s,u+rnd(-4,4),15,h+rnd(-3,3));let prev=a;for(let k=1;k<=8;k++){const t=k/8,q=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-Math.sin(Math.PI*t)*sag,a[2]+(b[2]-a[2])*t];cab.push(...prev,...q);prev=q}}});
 const cg=new T.BufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute(cab,3));S.add(new T.LineSegments(cg,new T.LineBasicMaterial({color:0x3a3348})));
@@ -743,6 +784,7 @@ draw3d=(t,dt)=>{time+=dt;
  for(let i=0;i<SN;i++){sl[i]+=.004*dt;if(sl[i]>1)sl[i]=0;const e=steamSrc[i%steamSrc.length];sp[i*3+1]=e[1]+sl[i]*6;sp[i*3]=e[0]+Math.sin(sl[i]*6+i)*sl[i]*1.2}sg.attributes.position.needsUpdate=true;
  holo.rotation.y+=.01*dt;if(window.__l42)window.__l42.rotation.y+=.018*dt;if(window.__ph)window.__ph.material.opacity=.82+Math.sin(performance.now()*.004)*.08+(Math.random()<.02?-.4:0);
  if(window.__sky)window.__sky.position.y=cam.position.y+50;S.fog.density=.0078-.0048*Math.min(1,Math.max(0,(cam.position.y-20)/110));if(window.__dome)window.__dome.position.copy(cam.position);
+ if(window.__holo)window.__holo(time,cam.position);
  alt=`ALT ${cam.position.y.toFixed(0)} m`;
  if(comp){grade.uniforms.time.value=time%100;comp.render()}else R.render(S,cam)};
 ld.style.display='none';
