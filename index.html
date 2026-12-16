@@ -426,7 +426,7 @@ function matFor(k){if(MAT[k])return MAT[k];if(k.startsWith('kf:'))return MAT[k]=
  else if(k.startsWith('g:'))m=new T.MeshBasicMaterial({color:new T.Color(k.slice(2)).multiplyScalar(.5)});
  else if(k.startsWith('aw:'))m=std({color:new T.Color(k.slice(3)).multiplyScalar(.45),roughness:.6,emissive:new T.Color(k.slice(3)),emissiveIntensity:.12});
  else if(k.startsWith('cone:'))m=new T.MeshBasicMaterial({color:new T.Color(k.slice(5)),transparent:true,opacity:.035,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
- else if(k.startsWith('t:')){const id=k.slice(2),add=id.startsWith('ad');m=new T.MeshBasicMaterial({map:TEX[id],transparent:true,side:T.DoubleSide,blending:add?T.AdditiveBlending:T.NormalBlending,depthWrite:!add});{const gi=/^(gt|st)(\d)$/.exec(id);if(gi&&STR[+gi[2]]&&STR[+gi[2]].c=='#fcee0a')m.color.setScalar(gi[1]=='gt'?.58:.7)}}
+ else if(k.startsWith('t:')){const id=k.slice(2),add=id.startsWith('ad');m=new T.MeshBasicMaterial({map:TEX[id],transparent:true,side:T.DoubleSide,blending:add?T.AdditiveBlending:T.NormalBlending,depthWrite:!add});{const gi=/^(gt|st)(\d)$/.exec(id);if(gi&&STR[+gi[2]]&&STR[+gi[2]].c=='#fcee0a')m.color.setScalar(gi[1]=='gt'?.78:.72)}}
  else m=std({dark:{color:0x121019,roughness:.7,metalness:.3},mid:{color:0x2a2633,roughness:.6,metalness:.4},walk:{color:0x2b2832,roughness:.75},base:{color:0x1b1820,roughness:.8},metal:{color:0x50505c,roughness:.35,metalness:.8,envMap:ENV},red:{color:0xff2a2a,emissive:0xff2a2a}}[k]);
  return MAT[k]=m}
 for(let i=0;i<6;i++)if(IMG['ad'+i])TEX['ad'+i]=imgT('ad'+i);
@@ -463,7 +463,7 @@ STR.forEach((s,i)=>{
  TEX['st'+i]=canvT(1024,256,g=>{g.textAlign='center';g.textBaseline='middle';glowText(g,s.id.toUpperCase(),512,128,'bold 150px Rajdhani,sans-serif',s.c,20)});
  const dp=at(s,i==0?200:22,0,.25);quad('t:st'+i,dp,[0,1,0],18,4.5,[s.d[0],0,s.d[1]]);
  /* portique d'entrée */
- const gu=i==0?240:16,gp=at(s,gu,0,13);TEX['gt'+i]=sign(s.id.toUpperCase(),s.c,1024,256,130);
+ const gu=i==0?240:16,gp=at(s,gu,0,13);TEX['gt'+i]=s.c=='#fcee0a'?canvT(1024,256,(g,w,h)=>{g.fillStyle='#050507';g.fillRect(0,0,w,h);g.strokeStyle=s.c;g.lineWidth=8;g.strokeRect(10,10,w-20,h-20);g.textAlign='center';g.textBaseline='middle';let fs=124;g.font=`bold ${fs}px Rajdhani,sans-serif`;while(fs>40&&g.measureText(s.id.toUpperCase()).width>w-90){fs-=4;g.font=`bold ${fs}px Rajdhani,sans-serif`}g.lineJoin='round';g.lineWidth=12;g.strokeStyle='#000';g.strokeText(s.id.toUpperCase(),w/2,h/2+4);g.fillStyle=s.c;g.shadowColor=s.c;g.shadowBlur=5;g.fillText(s.id.toUpperCase(),w/2,h/2+4);g.shadowBlur=0}):sign(s.id.toUpperCase(),s.c,1024,256,130);
  quad('t:gt'+i,gp,[-s.d[0],0,-s.d[1]],18,4.5);
  for(const v of[-1,1]){const pp=at(s,gu,v*10,0);box('dark',pp[0],7.5,pp[2],.6,15,.6);box('n:'+s.c,pp[0],15,pp[2],.9,.4,.9)}
  box('dark',gp[0],15.4,gp[2],hor?.6:21,.6,hor?21:.6);
