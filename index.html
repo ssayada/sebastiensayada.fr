@@ -426,7 +426,7 @@ function matFor(k){if(MAT[k])return MAT[k];if(k.startsWith('kf:'))return MAT[k]=
  else if(k.startsWith('g:'))m=new T.MeshBasicMaterial({color:new T.Color(k.slice(2)).multiplyScalar(.5)});
  else if(k.startsWith('aw:'))m=std({color:new T.Color(k.slice(3)).multiplyScalar(.45),roughness:.6,emissive:new T.Color(k.slice(3)),emissiveIntensity:.12});
  else if(k.startsWith('cone:'))m=new T.MeshBasicMaterial({color:new T.Color(k.slice(5)),transparent:true,opacity:.035,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
- else if(k.startsWith('t:')){const id=k.slice(2),add=id.startsWith('ad');m=new T.MeshBasicMaterial({map:TEX[id],transparent:true,side:T.DoubleSide,blending:add?T.AdditiveBlending:T.NormalBlending,depthWrite:!add})}
+ else if(k.startsWith('t:')){const id=k.slice(2),add=id.startsWith('ad');m=new T.MeshBasicMaterial({map:TEX[id],transparent:true,side:T.DoubleSide,blending:add?T.AdditiveBlending:T.NormalBlending,depthWrite:!add});{const gi=/^(gt|st)(\d)$/.exec(id);if(gi&&STR[+gi[2]]&&STR[+gi[2]].c=='#fcee0a')m.color.setScalar(gi[1]=='gt'?.58:.7)}}
  else m=std({dark:{color:0x121019,roughness:.7,metalness:.3},mid:{color:0x2a2633,roughness:.6,metalness:.4},walk:{color:0x2b2832,roughness:.75},base:{color:0x1b1820,roughness:.8},metal:{color:0x50505c,roughness:.35,metalness:.8,envMap:ENV},red:{color:0xff2a2a,emissive:0xff2a2a}}[k]);
  return MAT[k]=m}
 for(let i=0;i<6;i++)if(IMG['ad'+i])TEX['ad'+i]=imgT('ad'+i);
